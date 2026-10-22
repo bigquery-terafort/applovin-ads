@@ -636,7 +636,7 @@ SITE = ReportSpec(
     optional_groups={"application": ["application"], "external_placement_id": ["external_placement_id"], **EVENT_GROUP},
     attr_dims=CAMPAIGN_ATTRS + ("application",),
     grain_dims=("platform", "app_id_external", "external_placement_id"),
-    reconcile="upper", probe_lag=2,
+    reconcile="upper", probe_lag=2, best_effort=True,   # AppLovin rejects app_id_external (HTTP 400) -> warn + skip, never red
     description="AppLovin Ads per day x campaign x publisher application (site)",
     **REALTIME_METRICS,
 )
